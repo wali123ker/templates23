@@ -1,0 +1,26 @@
+# Dockerfile
+
+# Imagen base válida
+FROM python:3.12-alpine3.21
+
+# Crear un usuario no root
+RUN adduser -D flaskuser
+
+# Establecer directorio de trabajo
+WORKDIR /app
+
+# Copiar requirements y luego instalar dependencias sin cache
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copiar el resto del código de la app
+COPY . .
+
+# Cambiar a usuario no root
+USER flaskuser
+
+# Exponer el puerto que usa Flask
+EXPOSE 5000
+
+# Comando de arranque
+CMD ["python", "app.py"]

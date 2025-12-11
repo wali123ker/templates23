@@ -1,0 +1,11 @@
+version: "3.9"
+
+services:
+  catapp:
+    build: .
+    container_name: flask_cat_app
+    ports:
+      - "5000:5000"
+    volumes:
+      - .:/app
+    restart: always
